@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: auth-api
+
+  jackson:
+    time-zone: UTC
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/winwin_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+    hibernate:
+      ddl-auto: validate
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  secret: ${JWT_SECRET:c38a55ff2a9c6526eaefcd1fa55d1d76608a0cdd1babb1c6d9f7bdcd1c0a4e5b}
+  expiration: 3600000
+
+internal:
+  token: ${INTERNAL_TOKEN:secret123}

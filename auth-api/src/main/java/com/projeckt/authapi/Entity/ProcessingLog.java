@@ -1,0 +1,35 @@
+package com.projeckt.authapi.Entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "processing_log")
+@Getter
+@Setter
+@NoArgsConstructor
+public class ProcessingLog {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column(name = "input_text",nullable = false)
+    private String inputText;
+
+    @Column(name = "output_text",nullable = false)
+    private String outputText;
+
+    @Column(name = "created_at",nullable = false)
+    private LocalDateTime createdAt;
+
+}
