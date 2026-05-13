@@ -9,11 +9,9 @@ spring:
     time-zone: UTC
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/winwin_db
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
-
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
@@ -37,3 +35,15 @@ jwt:
 
 internal:
   token: ${INTERNAL_TOKEN:secret123}
+
+  data-api:
+    url: ${DATA_API_URL:http://localhost:8081}
+
+auth-api:
+  environment:
+    SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/winwin_db
+    SPRING_DATASOURCE_USERNAME: postgres
+    SPRING_DATASOURCE_PASSWORD: postgres
+    JWT_SECRET: c38a55ff2a9c6526eaefcd1fa55d1d76608a0cdd1babb1c6d9f7bdcd1c0a4e5b
+    INTERNAL_TOKEN: secret123
+    DATA_API_URL: http://data-api:8081

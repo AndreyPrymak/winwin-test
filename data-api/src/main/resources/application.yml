@@ -5,4 +5,4 @@ server:
   port: 8081
 
 internal:
-  token: secret123
+  token: ${INTERNAL_TOKEN:secret123}

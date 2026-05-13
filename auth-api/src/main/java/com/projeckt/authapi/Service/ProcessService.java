@@ -24,10 +24,13 @@ public class ProcessService {
     @Value("${internal.token}")
     private String internalToken;
 
+    @Value("${data-api.url}")
+    private String dataApiUrl;
+
     public ProcessResponse process(ProcessRequest processRequest, String email) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
         ProcessResponse processResponse = restClient.post()
-                .uri("http://localhost:8081/api/transform")
+                .uri(dataApiUrl+"/api/transform")
                 .header("X-Internal-Token", internalToken)
                 .body(processRequest)
                 .retrieve()

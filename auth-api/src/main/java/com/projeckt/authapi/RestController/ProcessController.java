@@ -17,13 +17,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProcessController {
     private final ProcessService processService;
 
+
     @PostMapping("/process")
     public ResponseEntity<ProcessResponse> process(
-            @RequestBody ProcessRequest processRequest
-            , Authentication authentication
+            @RequestBody ProcessRequest processRequest,
+            Authentication authentication
             ){
         ProcessResponse processResponse =
-                processService.process(processRequest,authentication.getName());
+                processService.process(processRequest, authentication.getName());
         return ResponseEntity.ok(processResponse);
     }
 }

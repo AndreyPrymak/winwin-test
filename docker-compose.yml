@@ -1,43 +1,35 @@
-version: '3.9'
-
 services:
 
   postgres:
     image: postgres:16
     container_name: winwin_postgres
-
     environment:
       POSTGRES_DB: winwin_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-
     ports:
       - "5432:5432"
 
   auth-api:
     build: ./auth-api
     container_name: auth-api
-
     ports:
       - "8080:8080"
-
     depends_on:
       - postgres
       - data-api
-
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/winwin_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
-      JWT_SECRET: secret
+      JWT_SECRET: c38a55ff2a9c6526eaefcd1fa55d1d76608a0cdd1babb1c6d9f7bdcd1c0a4e5b
       INTERNAL_TOKEN: secret123
+      DATA_API_URL: http://data-api:8081
 
   data-api:
     build: ./data-api
     container_name: data-api
-
     ports:
       - "8081:8081"
-
     environment:
       INTERNAL_TOKEN: secret123

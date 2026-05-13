@@ -6,7 +6,7 @@ CREATE TABLE users (
 
 CREATE TABLE processing_log (
                                 id UUID PRIMARY KEY,
-                                user_id UUID NOT NULL,
+                                user_id UUID ,
                                 input_text TEXT NOT NULL,
                                 output_text TEXT NOT NULL,
                                 created_at TIMESTAMP NOT NULL,

@@ -11,6 +11,8 @@ import org.springframework.web.server.ResponseStatusException;
 public class ProcessService {
     @Value("${internal.token}")
     private String iternalToken;
+    @Value("${data-api.url}")
+    private String dataApiUrl;
 
     public ProcessResponse transform(String token, ProcessRequest processRequest){
         if (!iternalToken.equals(token)){
